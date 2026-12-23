@@ -442,14 +442,14 @@ var CSIT={'Legalizada':'var(--ok)','Pendiente':'var(--no)','No se legaliza':'#8a
 var MOTIVOS=['Pendiente de recolección del documento','Documento en poder del mensajero','Pendiente de firma del cliente','Documento extraviado','Recaudo pendiente por consignar','Servicio todavía en curso','No entregado, vuelve al CEDI','Error de creación','Guía duplicada','Siniestro','Otro'];
 var GEST=['En gestión','Justificada','No requiere legalización'];
 function vivos(){return S.memos.filter(function(m){return !m.anulado})}
-/* Efectivo: finalizado y sin novedad. En curso: abierto y sin novedad. Lo demás es novedad */
+/* Efectivo: finalizado, sin novedad o entregado previamente. En curso: abierto y sin novedad. Lo demás es novedad */
 var CLASES=['Efectivos','Novedades','En curso'],CLMEMO=['Efectivos','Novedades','General'],PERS=['Día','Semana','Mes'];
 var ECAS=['Abierto','En revisión','Justificado','Corregido con el Excel','Rechazado'];
 var MCAS=['Error en el Excel del memo','Error en la data','Recaudo parcial','Pago por otro medio','Guía de otro corte','Documento o cliente mal digitado','Pendiente de respuesta del CEDI','Otro'];
 var ESIN=['Reportado','En investigación','En reclamación','Aprobado para pago','Pagado','Cerrado sin pago'],TSIN=['Hurto','Pérdida','Avería','Accidente','Entrega errada','Otro'];
 function casoAbierto(c){return c.estado==='Abierto'||c.estado==='En revisión'}
 function sinActivo(x){return ESIN.indexOf(x.estado)<4}
-function claseDe(g){return g.nov!=='Sin novedad'||llano(g.est)==='cancelado'?'Novedades':llano(g.est)==='finalizado'?'Efectivos':'En curso'}
+function claseDe(g){var e=llano(g.est),s=g.nov==='Sin novedad';return e==='finalizado'&&(s||llano(g.nov)==='entregado previamente')?'Efectivos':!s||e==='cancelado'?'Novedades':'En curso'}
 function cabe(m,g){return !m.clase||m.clase==='General'||m.clase===g.clase}
 /* Los casos y siniestros guardan una fila por cambio: vale la última */
 function ultimos(l){var m={};l.forEach(function(x){m[x.id]=x});return Object.keys(m).map(function(k){return m[k]})}
